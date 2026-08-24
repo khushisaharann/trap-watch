@@ -1,10 +1,11 @@
 import sys
 from shutil import get_terminal_size
+from typing import Optional
 
 from rich.console import Console
 
 
-def console_width() -> int | None:
+def console_width() -> Optional[int]:
     """
     Get the width of the console
     """

@@ -2,24 +2,24 @@
 __main__.py for Trap Watch
 To launch Trap Watch as a module
 
-> python -m ghostnet (with Python >= 3.11)
+> python -m trapwatch (with Python >= 3.11)
 """
 
 
 import logging
 import platform
 import sys
-from typing import Any
+from typing import Any, Optional
 
-from ghostnet import __version__
-from ghostnet.commands.arguments import Arguments
-from ghostnet.loggers import setup_logging_pre, setup_logging
+from trapwatch import __version__
+from trapwatch.commands.arguments import Arguments
+from trapwatch.loggers import setup_logging_pre, setup_logging
 
 
 logger = logging.getLogger(__name__)
 
 
-def run(sysargv: list[str] | None = None) -> None:
+def run(sysargv: Optional[list[str]] = None) -> None:
     """
     This function will initiate the bot and start the trading loop.
     :return: None
@@ -49,11 +49,9 @@ def run(sysargv: list[str] | None = None) -> None:
             # No subcommand was issued.
             raise Exception(
                 "Usage of Trap Watch requires a subcommand to be specified.\n"
-                "To have the bot executing trades in live/dry-run modes, "
-                "depending on the value of the `dry_run` setting in the config, run Trap Watch "
-                "as `ghostNet trade [options...]`.\n"
+                "To run Trap Watch, use `trapwatch <command> [options...]`.\n"
                 "To see the full list of options available, please use "
-                "`ghostNet --help` or `ghostNet <command> --help`."
+                "`trapwatch --help` or `trapwatch <command> --help`."
             )
 
     except SystemExit as e:  # pragma: no cover

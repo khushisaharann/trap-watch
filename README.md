@@ -21,20 +21,6 @@ Trap Watch is a lightweight honeypot framework designed to lure, monitor, and lo
 
 Trap Watch needs Python, MongoDB, and SSH service active.
 
----
-## 📸 Demo Screenshots
-
-<p align="center">
-  <img src="assets/image02.png" width="250"/>
-  <img src="assets/image03.png" width="250"/>
-</p>
-<p align="center">
-  <img src="assets/image05.png" width="250"/>
-</p>
-<p align="center">
-  <img src="assets/image01.png" width="250"/>
-  <img src="assets/image04.png" width="250"/>
-</p>
 
 ## 🐍 Python
 
@@ -42,12 +28,12 @@ Trap Watch needs Python, MongoDB, and SSH service active.
 python --version
 # or
 python3 --version
-````
+```
 
 Install dependencies:
 
 ```bash
-pip install -r ghostnet/requirnemts.txt
+pip install -r trapwatch/requirements.txt
 ```
 
 ---
@@ -101,7 +87,7 @@ cd trap-watch
 ### 2. Install dependencies
 
 ```bash
-pip install -r ghostnet/requirnemts.txt
+pip install -r trapwatch/requirements.txt
 ```
 
 > ⚠️ Yes, the filename is intentional. Don’t “fix” it unless you want chaos.
@@ -112,9 +98,9 @@ pip install -r ghostnet/requirnemts.txt
 ## 📌 CLI Usage
 
 ```bash
-usage: ghostnet [-h] [-v] [--no-color] [-V] {webserver,sshserver,start} ...
+usage: trapwatch [-h] [-v] [--no-color] [-V] {webserver,sshserver,start} ...
 
-Honeypot-Based Attack Monitoring System
+Trap Watch - Honeypot-Based Attack Monitoring System
 
 positional arguments:
   {webserver,sshserver,start}
@@ -136,19 +122,19 @@ options:
 ### ▶ Start Web Server
 
 ```bash
-python -m ghostnet webserver
+python -m trapwatch webserver
 ```
 
 ### ▶ Start SSH Server
 
 ```bash
-python -m ghostnet sshserver
+python -m trapwatch sshserver
 ```
 
 ### ▶ Run Main Module
 
 ```bash
-python -m ghostnet start
+python -m trapwatch start
 ```
 
 ## 🧪 Testing the SSH Honeypot
@@ -178,7 +164,7 @@ Enter random passwords to simulate attack traffic.
 ## ❓ Need Help?
 
 ```bash
-python -m ghostnet --help
+python -m trapwatch --help
 ```
 
 ---

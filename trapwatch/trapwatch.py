@@ -1,23 +1,23 @@
 import logging
-from typing import Any
+from typing import Any, Optional
 
 from twisted.internet import reactor, endpoints
 from twisted.cred import portal
 
-from ghostnet.commands.arguments import ARGS_SSHSERVER, ARGS_WEBSERVER
-from ghostnet.config import CONFIG
-from ghostnet.data.manager import Manager
-from ghostnet.data.handler import MongoHandler
+from trapwatch.commands.arguments import ARGS_SSHSERVER, ARGS_WEBSERVER
+from trapwatch.config import CONFIG
+from trapwatch.data.manager import Manager
+from trapwatch.data.handler import MongoHandler
 
-from ghostnet.data.handler import MongoHandler
-from ghostnet.loggers import LoggingMixin
-from ghostnet.ssh.ssh import LoggingPasswordChecker, SimpleSSHFactory, SimpleSSHRealm
+from trapwatch.data.handler import MongoHandler
+from trapwatch.loggers import LoggingMixin
+from trapwatch.ssh.ssh import LoggingPasswordChecker, SimpleSSHFactory, SimpleSSHRealm
 
 logger = logging.getLogger(__name__)
 
 
-class GhostNet:
-    def __init__(self, args: dict[str, Any] | None = None) -> None:
+class TrapWatch:
+    def __init__(self, args: Optional[dict[str, Any]] = None) -> None:
         LoggingMixin.__init__(self, logger)
 
         self.args = args
@@ -38,7 +38,6 @@ class GhostNet:
         }
         self.config["api_server"].update(web_args)
 
-
     def start_ssh_honeypot(self):
 
         logger.info("Starting SSH honeypot mode...")
@@ -49,7 +48,6 @@ class GhostNet:
         log = logging.getLogger("ssh")
         log.addHandler(MongoHandler(collection))
 
-      
         ssh_factory = SimpleSSHFactory(self.config["ssh_config"]["version"])
         ssh_realm = SimpleSSHRealm()
         ssh_portal = portal.Portal(ssh_realm)
@@ -57,7 +55,9 @@ class GhostNet:
         ssh_factory.portal = ssh_portal
 
         endpoint = endpoints.TCP4ServerEndpoint(
-            reactor, self.config["ssh_config"]["port"], interface=self.config["ssh_config"]["hostname"]
+            reactor,
+            self.config["ssh_config"]["port"],
+            interface=self.config["ssh_config"]["hostname"],
         )
         endpoint.listen(ssh_factory)
 
@@ -65,6 +65,7 @@ class GhostNet:
 
     def start_api_server(self):
         from backend.app.app import start_app
+
         start_app(self.config, standalone=True)
 
     def start(self):

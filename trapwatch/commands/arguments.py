@@ -3,9 +3,9 @@ This module contains the argument manager class
 """
 
 from argparse import ArgumentParser, Namespace, _ArgumentGroup
-from typing import Any
+from typing import Any, Optional, Union
 
-from ghostnet.commands.cli_options import AVAILABLE_CLI_OPTIONS
+from trapwatch.commands.cli_options import AVAILABLE_CLI_OPTIONS
 
 
 ARGS_COMMON = [
@@ -25,9 +25,9 @@ class Arguments:
     Arguments Class. Manage the arguments received by the cli
     """
 
-    def __init__(self, args: list[str] | None) -> None:
+    def __init__(self, args: Optional[list[str]]) -> None:
         self.args = args
-        self._parsed_arg: Namespace | None = None
+        self._parsed_arg: Optional[Namespace] = None
 
     def get_parsed_arg(self) -> dict[str, Any]:
         """
@@ -48,7 +48,7 @@ class Arguments:
         return parsed_arg
 
     def _build_args(
-        self, optionlist: list[str], parser: ArgumentParser | _ArgumentGroup
+        self, optionlist: list[str], parser: Union[ArgumentParser, _ArgumentGroup]
     ) -> None:
         for val in optionlist:
             opt = AVAILABLE_CLI_OPTIONS[val]
@@ -62,13 +62,14 @@ class Arguments:
         # Build shared arguments (as group Common Options)
         # Build main command
         self.parser = ArgumentParser(
-            prog="ghostnet", description="Honeypot-Based Attack Monitoring System"
+            prog="trapwatch",
+            description="Trap Watch - Honeypot-Based Attack Monitoring System",
         )
         self._build_args(optionlist=ARGS_COMMON, parser=self.parser)
 
-        from ghostnet.commands import start_webserver
-        from ghostnet.commands import start_sshserver
-        from ghostnet.commands import start_main
+        from trapwatch.commands import start_webserver
+        from trapwatch.commands import start_sshserver
+        from trapwatch.commands import start_main
 
         subparsers = self.parser.add_subparsers(
             dest="command",

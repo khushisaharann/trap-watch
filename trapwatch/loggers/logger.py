@@ -5,10 +5,10 @@ from logging import Formatter
 from pathlib import Path
 from typing import Any
 
-from ghostnet.config import CONFIG
-from ghostnet.loggers.buffering_handler import FTBufferingHandler
-from ghostnet.loggers.ft_rich_handler import FtRichHandler
-from ghostnet.loggers.rich_console import get_rich_console
+from trapwatch.config import CONFIG
+from trapwatch.loggers.buffering_handler import FTBufferingHandler
+from trapwatch.loggers.ft_rich_handler import FtRichHandler
+from trapwatch.loggers.rich_console import get_rich_console
 
 
 logger = logging.getLogger(__name__)
@@ -61,7 +61,7 @@ FT_LOGGING_CONFIG = {
     },
     "handlers": {
         "console": {
-            "class": "ghostnet.loggers.ft_rich_handler.FtRichHandler",
+            "class": "trapwatch.loggers.ft_rich_handler.FtRichHandler",
             "formatter": "basic",
         },
     },
@@ -86,7 +86,7 @@ def _set_log_levels(
 
     # Set default levels for third party libraries
     third_party_loggers = {
-        "ghostnet": logging.INFO if verbosity <= 1 else logging.DEBUG,
+        "trapwatch": logging.INFO if verbosity <= 1 else logging.DEBUG,
         "requests": logging.INFO if verbosity <= 1 else logging.DEBUG,
         "urllib3": logging.INFO if verbosity <= 1 else logging.DEBUG,
         "httpcore": logging.INFO if verbosity <= 1 else logging.DEBUG,
@@ -169,7 +169,7 @@ def _create_log_config() -> dict[str, Any]:
 
     # Dynamically update some handlers
     for handler_config in log_config.get("handlers", {}).values():
-        if handler_config.get("class") == "ghostnet.loggers.ft_rich_handler.FtRichHandler":
+        if handler_config.get("class") == "trapwatch.loggers.ft_rich_handler.FtRichHandler":
             handler_config["console"] = error_console
         elif handler_config.get("class") == "logging.handlers.RotatingFileHandler":
             logfile_path = Path(handler_config["filename"])
@@ -193,7 +193,7 @@ def setup_logging() -> None:
     Process -v/--verbose, --logfile options
     """
     verbosity = CONFIG["verbosity"]
-    
+
     log_config = _create_log_config()
     _set_log_levels(
         log_config, verbosity, CONFIG.get("api_server", {}).get("verbosity", "info")

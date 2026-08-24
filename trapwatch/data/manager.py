@@ -1,6 +1,6 @@
 import logging
 from pymongo import MongoClient
-from ghostnet.config import CONFIG
+from trapwatch.config import CONFIG
 
 logger = logging.getLogger(__name__)
 
